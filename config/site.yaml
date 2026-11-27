@@ -11,28 +11,27 @@
 # Site Basic Information
 # =============================================================================
 site:
-  title: 余弦の博客 # 网站名称
-  alternate: cosine # 网站英文名称 用于页脚、Logo、@ handle 等
-  subtitle: WA 的一声就哭了 # 网站副标题
-  name: cos # 作者名称 - 请修改为你的名字
-  description: 一个基于 Astro 的现代化博客主题 # 网站描述
-  avatar: /img/avatar.webp # 网站头像
-  showLogo: false # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
-  author: Author # 作者名称 - 请修改为你的名字
-  url: https://koharu.cosine.ren # 站点 URL 用于 RSS 和 SEO
-  defaultOgImage: /img/avatar.webp # 默认 Open Graph 图片
-  startYear: 2024 # 建站年份
+  title: 月先先の小屋 # 网站名称
+  alternate: Noxilune # 网站英文名称 用于页脚、Logo、@ handle 等  月夜幻梦
+  subtitle: 你想看啥呢？ # 网站副标题
+  name: 月先先 # 作者名称 - 请修改为你的名字
+  description: 一个ctf萌新的学习记录 # 网站描述
+  avatar: /img/avatar.jpg # 网站头像
+  showLogo: true # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
+  author: 月先先 # 作者名称 - 请修改为你的名字
+  url: https://yuexianxian.top # 站点 URL 用于 RSS 和 SEO
+  defaultOgImage: /img/avatar.jpg # 默认 Open Graph 图片
+  startYear: 2026 # 建站年份
   timezone: Asia/Shanghai # 时区配置 (IANA 格式)，用于日期显示和处理
   keywords: # SEO 关键词 (全局)
     - 博客
-    - Astro
-    - 技术
-    - 前端
+    - ctf web
+    - ctf misc
     # 请根据你的网站内容添加关键词
   # breadcrumbHome: 首页  # 面包屑导航中首页的显示名称（默认: '首页'）
   # icp:                         # ICP 备案号（可自定义链接）
   #   text: "粤ICP备xxxxxxxxxx号"
-  #   link: "https://beian.miit.gov.cn/"
+  #   link: "https://yuexianxian.top"
   # Enable slug transliteration (converts CJK characters to pinyin/romaji)
   # Note: enabling this will break existing CJK URLs. Run `pnpm save-slugs` first to save old slugs into frontmatter.link
   # enableSlugTransliteration: true
@@ -51,13 +50,13 @@ i18n:
   locales:
     - code: zh
       label: 中文
-    - code: en
-      label: English
-      # enabled: false  # 内容存在但暂时禁用（保留内容但不生成路由）
-    - code: ja
-      label: 日本語
-    - code: ko
-      label: 한국어
+    # - code: en
+    #   label: English
+    #   # enabled: false  # 内容存在但暂时禁用（保留内容但不生成路由）
+    # - code: ja
+    #   label: 日本語
+    # - code: ko
+    #   label: 한국어
 
 # =============================================================================
 # Category Map
@@ -66,13 +65,16 @@ i18n:
 # =============================================================================
 categoryMap:
   # Primary categories
-  随笔: life
-  笔记: note
-  工具: tools
-  周刊: weekly
+  # 随笔: life
+  其他 : other
+  web : web
+  misc : misc 
+  # 笔记: note
+  # 工具: tools
+  # 周刊: weekly
   # Secondary categories (for nested paths)
-  前端: front-end
-  CSS: css
+  # 前端: front-end
+  # CSS: css
   番剧: anime
   # Add more as needed:
   # 书摘: reading
@@ -91,22 +93,26 @@ categoryMap:
 #   description: 分类描述文字，显示在卡片上
 # -----------------------------------------------------------------------------
 featuredCategories:
-  - link: life # 对应 categoryMap 中 随笔: life
-    label: 随笔
-    image: /img/cover/2.webp
-    description: 生活记录、随想随笔
-  - link: note # 对应 categoryMap 中 笔记: note
-    label: 笔记
-    image: /img/cover/4.webp
+  - link:  web # 对应 categoryMap 中 笔记: web
+    label: web
+    image: /img/cover/2a.jpg
     description: 技术笔记、学习笔记
-  - link: note/front-end # 嵌套分类：笔记/前端
-    label: 前端
-    image: /img/cover/1.webp
-    description: 前端技术相关
-  - link: tools # 对应 categoryMap 中 工具: tools
-    label: 工具
-    image: /img/cover/11.webp
-    description: 工具使用、效率提升
+  - link:  misc # 对应 categoryMap 中 笔记: misc
+    label: misc
+    image: /img/cover/1a.jpg
+    description: 杂项笔记、学习笔记
+  - link: other # 对应 categoryMap 中 其他: other
+    label: 其他
+    image: /img/cover/3a.jpg
+    description: 其他笔记、学习笔记、随笔
+  # - link: note/front-end # 嵌套分类：笔记/前端
+  #   label: 前端
+  #   image: /img/cover/1.webp
+  #   description: 前端技术相关
+  # - link: tools # 对应 categoryMap 中 工具: tools
+  #   label: 工具
+  #   image: /img/cover/11.webp
+  #   description: 工具使用、效率提升
 
 # =============================================================================
 # Featured Series
@@ -126,31 +132,36 @@ featuredCategories:
 #   links: 相关链接配置（可选）
 # -----------------------------------------------------------------------------
 featuredSeries:
-  - slug: weekly # URL 路径: /weekly
-    categoryName: 周刊 # 必须与 categoryMap 中的分类名匹配
-    label: 我的周刊 # 简短名称
-    fullName: 我的技术周刊 # 完整名称
-    description: | # 支持多行 Markdown
-      这是周刊/系列文章功能的示例配置。
-      你可以用它来发布定期更新的系列内容，如技术周刊、读书笔记系列等。
-      设置 enabled: false 可以关闭此功能。
-    cover: /img/weekly_header.webp # 系列页面头图
-    enabled: true # 启用此系列
-    icon: ri:newspaper-line # 导航图标
-    links: # 相关链接（可选）
-      github: https://github.com/your-username/your-repo # (可选) GitHub 仓库
-      rss: /rss.xml # (可选) RSS 订阅链接
+  - slug: web # URL 路径: /weekly
+    categoryName: web # 必须与 categoryMap 中的分类名匹配
+    label: web # 简短名称
+    fullName: web # 完整名称
+    description: web| # 支持多行 Markdown
+    cover: /img/web_header.jpg # 系列页面头图
+    enabled: false # 启用此系列
+    icon: ri:web-line # 导航图标
+    # links: # 相关链接（可选）
+    #   github: https://github.com/your-username/your-repo # (可选) GitHub 仓库
+    #   rss: /rss.xml # (可选) RSS 订阅链接
       # chrome: https://chromewebstore.google.com/detail/your-extension-id # (可选) 浏览器插件
       # docs: https://your-docs-url # (可选) 文档链接
-  # 示例：添加第二个系列（取消注释启用）
-  # - slug: reading # URL 路径: /reading
-  #   categoryName: 书摘
-  #   label: 读书笔记
-  #   fullName: 我的读书笔记
-  #   description: 阅读记录与读后感
-  #   cover: /img/weekly_header.webp # 记得添加，我这里就是个示例
-  #   enabled: true
-  #   icon: ri:book-read-line
+  - slug: misc # URL 路径: /reading
+    categoryName: misc
+    label: misc
+    fullName: misc
+    description: misc
+    cover: /img/misc_header.jpg # 记得添加，我这里就是个示例
+    enabled: false
+    icon: ri:misc-line
+  - slug: other # URL 路径: /reading
+    categoryName: other
+    label:  其他
+    fullName: other
+    description: other
+    cover: /img/other_header.jpg # 记得添加，我这里就是个示例
+    enabled: false
+    icon: ri:misc-line
+
 
 # =============================================================================
 # Social Links
@@ -166,17 +177,17 @@ featuredSeries:
 # -----------------------------------------------------------------------------
 social:
   github:
-    url: https://github.com/your-username # 替换为你的 GitHub 链接
+    url:  https://github.com/num-ui  #替换为你的 GitHub 链接
     icon: ri:github-fill # Remix Icon 的 GitHub 图标
     color: '#191717' # (可选) 图标颜色
   email:
-    url: mailto:your@email.com # 替换为你的邮箱，需加 mailto: 前缀
+    url: mailto:pongcx@163.com # 替换为你的邮箱，需加 mailto: 前缀
     icon: ri:mail-line
     color: '#55acd5'
-  rss:
-    url: /rss.xml # 站内 RSS 订阅地址
-    icon: ri:rss-line
-    color: '#ff6600'
+  # rss:
+  #   url: /rss.xml # 站内 RSS 订阅地址
+  #   icon: ri:rss-line
+  #   color: '#ff6600'
   # -------------------------------------------------------------------------
   # 以下是更多可选的社交平台配置示例，取消注释并修改即可启用：
   # -------------------------------------------------------------------------
@@ -184,10 +195,10 @@ social:
   #   url: https://x.com/your-handle
   #   icon: ri:twitter-fill
   #   color: '#4b9ae4'
-  # bilibili:
-  #   url: https://space.bilibili.com/your-id
-  #   icon: ri:bilibili-fill
-  #   color: '#da708a'
+  bilibili:
+    url: https://space.bilibili.com/452220404
+    icon: ri:bilibili-fill
+    color: '#da708a'
   # zhihu:
   #   url: https://www.zhihu.com/people/your-id
   #   icon: ri:zhihu-fill
@@ -244,62 +255,62 @@ friends:
         image: https://your-blog.com/avatar.jpg # 头像链接
         color: "#ffc0cb" # 主题色（可选）
   data: # 友链列表；同组内按这里的顺序展示
-    - site: 余弦の博客
-      url: https://blog.cosine.ren
-      owner: cos
-      desc: FE / ACG / 手工 / 深色模式强迫症 / INFP / 兴趣广泛养两只猫的老宅女 / remote
-      image: https://blog.cosine.ren/img/avatar.webp
-      color: '#ed788b'
-      group: familiar
-    - site: 示例博客 A
-      url: https://example-a.com
-      owner: Alice
-      desc: 一个热爱技术的开发者
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Alice
-      color: '#BEDCFF'
-      group: familiar
-    - site: 示例博客 B
-      url: https://example-b.com
-      owner: Bob
-      desc: 分享生活与技术的小站
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Bob
-      color: '#FBC1CC'
-      group: community
-    - site: 示例博客 C
-      url: https://example-c.com
-      owner: Carol
-      desc: 记录学习与成长的地方
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Carol
-      color: '#ABDCFF'
-      group: community
-    - site: 示例博客 D
-      url: https://example-d.com
-      owner: Dave
-      desc: 喜欢折腾键盘和终端
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Dave
-      color: '#C8E6C9'
-      group: community
-    - site: 示例博客 E
-      url: https://example-e.com
-      owner: Eve
-      desc: 设计、插画与日常碎碎念
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Eve
-      color: '#E1BEE7'
-      group: following
-    - site: 示例博客 F
-      url: https://example-f.com
-      owner: Frank
-      desc: 长文写作与阅读笔记
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Frank
-      color: '#FFE0B2'
-      group: following
-    # 不写 group（或写了不存在的分组 id）的友链会归入最后的「未分组」
-    - site: 示例博客 G
-      url: https://example-g.com
-      owner: Grace
-      desc: 还没想好放在哪一组的新朋友
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Grace
-      color: '#B2EBF2'
+    # - site: 余弦の博客
+    #   url: https://blog.cosine.ren
+    #   owner: cos
+    #   desc: FE / ACG / 手工 / 深色模式强迫症 / INFP / 兴趣广泛养两只猫的老宅女 / remote
+    #   image: https://blog.cosine.ren/img/avatar.webp
+    #   color: '#ed788b'
+    #   group: familiar
+    # - site: 示例博客 A
+    #   url: https://example-a.com
+    #   owner: Alice
+    #   desc: 一个热爱技术的开发者
+    #   image: https://api.dicebear.com/7.x/avataaars/svg?seed=Alice
+    #   color: '#BEDCFF'
+    #   group: familiar
+    # - site: 示例博客 B
+    #   url: https://example-b.com
+    #   owner: Bob
+    #   desc: 分享生活与技术的小站
+    #   image: https://api.dicebear.com/7.x/avataaars/svg?seed=Bob
+    #   color: '#FBC1CC'
+    #   group: community
+    # - site: 示例博客 C
+    #   url: https://example-c.com
+    #   owner: Carol
+    #   desc: 记录学习与成长的地方
+    #   image: https://api.dicebear.com/7.x/avataaars/svg?seed=Carol
+    #   color: '#ABDCFF'
+    #   group: community
+    # - site: 示例博客 D
+    #   url: https://example-d.com
+    #   owner: Dave
+    #   desc: 喜欢折腾键盘和终端
+    #   image: https://api.dicebear.com/7.x/avataaars/svg?seed=Dave
+    #   color: '#C8E6C9'
+    #   group: community
+    # - site: 示例博客 E
+    #   url: https://example-e.com
+    #   owner: Eve
+    #   desc: 设计、插画与日常碎碎念
+    #   image: https://api.dicebear.com/7.x/avataaars/svg?seed=Eve
+    #   color: '#E1BEE7'
+    #   group: following
+    # - site: 示例博客 F
+    #   url: https://example-f.com
+    #   owner: Frank
+    #   desc: 长文写作与阅读笔记
+    #   image: https://api.dicebear.com/7.x/avataaars/svg?seed=Frank
+    #   color: '#FFE0B2'
+    #   group: following
+    # # 不写 group（或写了不存在的分组 id）的友链会归入最后的「未分组」
+    # - site: 示例博客 G
+    #   url: https://example-g.com
+    #   owner: Grace
+    #   desc: 还没想好放在哪一组的新朋友
+    #   image: https://api.dicebear.com/7.x/avataaars/svg?seed=Grace
+    #   color: '#B2EBF2'
 
 # =============================================================================
 # Announcements
@@ -420,8 +431,8 @@ content:
 # -----------------------------------------------------------------------------
 motion:
   level: lively
-  heroPetals: true
-  clickBurst: true
+  heroPetals: false
+  clickBurst: false
 
 # =============================================================================
 # Moments Archive (optional)
@@ -429,9 +440,9 @@ motion:
 # =============================================================================
 moments:
   enabled: false
-  path: moments # 支持嵌套路径，例如 life/moments；不要添加首尾斜线
-  title: 碎碎念
-  description: 记录频道中的日常消息
+  path:  # 支持嵌套路径，例如 life/moments；不要添加首尾斜线
+  title: 无
+  description: 无
   # ogImage: /img/moments-og.png
   # pathAliases:
   #   - telegram
@@ -451,7 +462,7 @@ moments:
 # 使用本地 CMS 编辑文章时也需要开启；修改后重启开发服务器或重新构建
 # =============================================================================
 editor:
-  enabled: true
+  enabled: false
 
 # =============================================================================
 # Colophon (落款)
@@ -477,57 +488,57 @@ editor:
 # 多语言：在 config/i18n-content.yaml 的 <locale>.colophon 下覆盖 groups / marks 文案
 # 删除整个 colophon 段落即可关闭此功能
 # -----------------------------------------------------------------------------
-colophon:
-  enabled: true
-  defaults: [handwritten] # 没写执笔的文章默认显示「手写」
-  groups:
-    authorship:
-      label: 执笔
-      exclusive: true
-      placement: [meta, seal, card]
-    notice:
-      label: 阅读提示
-      placement: [meta, banner]
-    # ai:
-    #   label: AI 参与
-    #   placement: [seal]
-    # art:
-    #   label: 图像
-    #   placement: [seal]
-    # status:
-    #   label: 文章状态
-    #   placement: [meta, seal]
-    # mood:
-    #   label: 写作时
-    #   placement: [seal]
-  marks:
-    handwritten:
-      group: authorship
-      icon: ri:quill-pen-line
-      label: 手写
-      description: 每个字都是我自己敲的。
-    ai-cowrite:
-      group: authorship
-      icon: ri:sparkling-2-line
-      label: 与 AI 合写
-      description: 我主笔，AI 帮我理思路、换说法。
-    ai-lead:
-      group: authorship
-      icon: ri:sparkling-2-fill
-      label: AI 主笔
-      description: 正文主要由 AI 起草，我负责挑选和改写。
-    spoiler:
-      group: notice
-      icon: ri:eye-off-line
-      label: 含剧透
-      description: 涉及作品后续剧情，还没看完的话可以先收藏。
-      tone: warn
-    outdated:
-      group: notice
-      icon: ri:hourglass-line
-      label: 可能已过时
-      description: 写得比较早，文中的版本和做法可能已经变了。
-      tone: warn
+# colophon:
+#   enabled: true
+#   defaults: [handwritten] # 没写执笔的文章默认显示「手写」
+#   groups:
+#     authorship:
+#       label: 执笔
+#       exclusive: true
+#       placement: [meta, seal, card]
+#     notice:
+#       label: 阅读提示
+#       placement: [meta, banner]
+#     # ai:
+#     #   label: AI 参与
+#     #   placement: [seal]
+#     # art:
+#     #   label: 图像
+#     #   placement: [seal]
+#     # status:
+#     #   label: 文章状态
+#     #   placement: [meta, seal]
+#     # mood:
+#     #   label: 写作时
+#     #   placement: [seal]
+#   marks:
+#     handwritten:
+#       group: authorship
+#       icon: ri:quill-pen-line
+#       label: 手写
+#       description: 每个字都是我自己敲的。
+#     ai-cowrite:
+#       group: authorship
+#       icon: ri:sparkling-2-line
+#       label: 与 AI 合写
+#       description: 我主笔，AI 帮我理思路、换说法。
+#     ai-lead:
+#       group: authorship
+#       icon: ri:sparkling-2-fill
+#       label: AI 主笔
+#       description: 正文主要由 AI 起草，我负责挑选和改写。
+#     spoiler:
+#       group: notice
+#       icon: ri:eye-off-line
+#       label: 含剧透
+#       description: 涉及作品后续剧情，还没看完的话可以先收藏。
+#       tone: warn
+#     outdated:
+#       group: notice
+#       icon: ri:hourglass-line
+#       label: 可能已过时
+#       description: 写得比较早，文中的版本和做法可能已经变了。
+#       tone: warn
     # ai-idea: { group: ai, icon: ri:lightbulb-flash-line, label: 构思, description: 和 AI 聊过选题与结构。 }
     # ai-polish: { group: ai, icon: ri:magic-line, label: 润色, description: AI 帮忙改过措辞和错字。 }
     # ai-code: { group: ai, icon: ri:code-s-slash-line, label: 代码, description: 示例代码有 AI 参与编写。 }
@@ -556,7 +567,7 @@ colophon:
 postActions:
   copyMarkdown: true
   downloadMarkdown: true
-  openInEditor: everyone
+  openInEditor: dev
 
 # =============================================================================
 # Navigation Routes
@@ -579,10 +590,10 @@ navigation:
     icon: ri:home-heart-fill # 图标
   # - name: 书摘
   #   path: /reading
-  - name: 周刊
-    nameKey: nav.weekly
-    path: /weekly
-    icon: ri:newspaper-line
+  - name: web
+    nameKey: nav.web
+    path: /web
+    icon: ri:web-line
   # Optional explicit Moments position. When omitted, enabled Moments is inserted after Archives.
   # - feature: moments
   #   icon: ri:chat-smile-3-fill
@@ -616,7 +627,7 @@ navigation:
     icon: ri:music-2-fill
   - name: 写作室
     path: /editor
-    localeIndependent: true
+    localeIndependent: false
     icon: ri:edit-box-line
 
 # =============================================================================
@@ -809,12 +820,12 @@ bgm:
   enabled: true  # (有 audio 时自动启用，显式 false 可禁用)
   # metingApi: https://163.hyc.moe/  # Meting API 地址，默认为 https://163.hyc.moe/，推荐自部署
   audio:
-    - title: 最爱山山
+    - title: 天球(そら)
       list:
-        - https://music.163.com/playlist?id=8676645748
-    - title: Love Vocaloid
-      list:
-        - https://music.163.com/playlist?id=8882890045
+        - https://music.163.com/song?id=2689981077
+    # - title: Love Vocaloid
+    #   list:
+    #     - https://music.163.com/playlist?id=8882890045
 
 christmas:
   enabled: false # 总开关
@@ -842,8 +853,8 @@ christmas:
 #   label: 导航显示名称（可选，默认：追番）
 #   icon: 导航图标，Iconify 格式（可选，默认：ri:bilibili-fill）
 # -----------------------------------------------------------------------------
-bangumi:
-  userId: cosine
+# bangumi:
+#   userId: cosine
   # label: 追番
   # icon: ri:bilibili-fill
 
@@ -862,7 +873,7 @@ bangumi:
 #     - urlTemplate: URL 模板，支持占位符 {path}（文件绝对路径）
 # -----------------------------------------------------------------------------
 dev:
-  localProjectPath: '/Users/yourname/path/to/astro-koharu' # 请修改为你的项目绝对路径
+  localProjectPath: '/home/yuexianxian/projects/astro-koharu' # 请修改为你的项目绝对路径
   contentRelativePath: 'src/content/blog'
   editors:
     - id: vscode

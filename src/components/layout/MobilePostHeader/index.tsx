@@ -48,7 +48,7 @@ function Logo({
   return (
     <a href={localizedPath('/', locale)} className="flex items-center gap-1">
       {logoElement === 'svg' && logoSrc ? (
-        <img src={logoSrc} alt={siteConfig?.alternate ?? siteConfig?.name} className="h-8 w-auto" width={448} height={153} />
+        <img src={logoSrc} alt={siteConfig?.alternate ?? siteConfig?.name} className="h-8 w-auto" width={448} height={132} />
       ) : (
         <span className="logo-text">{logoText}</span>
       )}
